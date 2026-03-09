@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Password Generator | Free Strong Password Tool</title>
+  <meta name="description" content="ফ্রি secure password generator tool। Strong, random, secure password তৈরি করুন এক ক্লিকে। Uppercase, lowercase, number, symbol, strength checker সহ।" />
+  <meta name="keywords" content="password generator, secure password generator, strong password tool, random password generator, free password generator" />
+  <meta name="author" content="Kamrul Hasan" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-1: #0f172a;
+      --bg-2: #111827;
+      --bg-3: #1e293b;
+      --card: rgba(15, 23, 42, 0.96);
+      --text: #ffffff;
+      --muted: #cbd5e1;
+      --muted-2: #94a3b8;
+      --green: #22c55e;
+      --green-dark: #16a34a;
+      --blue: #3b82f6;
+      --blue-dark: #2563eb;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .title .logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: bold;
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.25);
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: 29px;
+      line-height: 1.2;
+    }
+
+    .title p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .password-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .password-box input {
+      flex: 1;
+      padding: 15px 14px;
+      border: 1px solid var(--border);
+      outline: none;
+      border-radius: 14px;
+      background: #1e293b;
+      color: white;
+      font-size: 15px;
+    }
+
+    .copy-btn {
+      background: var(--green);
+      border: none;
+      color: white;
+      padding: 0 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: bold;
+      min-width: 86px;
+    }
+
+    .copy-btn:hover {
+      background: var(--green-dark);
+    }
+
+    .row {
+      margin-bottom: 18px;
+    }
+
+    .row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+      font-size: 14px;
+    }
+
+    .length-badge {
+      background: #1e293b;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: bold;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+      padding: 13px 14px;
+      border-radius: 14px;
+      color: #e5e7eb;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .option span {
+      font-size: 15px;
+    }
+
+    .strength-box {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .strength-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #e5e7eb;
+    }
+
+    .strength-bar {
+      height: 10px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+      background: #ef4444;
+    }
+
+    .generate-btn {
+      width: 100%;
+      border: none;
+      background: var(--blue);
+      color: white;
+      padding: 14px;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .generate-btn:hover {
+      background: var(--blue-dark);
+    }
+
+    .tips {
+      margin-top: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .tips h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+
+    .tips p {
+      margin: 0;
+      color: var(--muted-2);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      color: var(--muted-2);
+      font-size: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 18px;
+      }
+
+      .title h1 {
+        font-size: 24px;
+      }
+
+      .password-box {
+        flex-direction: column;
+      }
+
+      .copy-btn {
+        width: 100%;
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">
+      <div class="logo">🔐</div>
+      <h1>Password Generator</h1>
+      <p>এক ক্লিকে strong, secure ও random password তৈরি করুন</p>
+    </div>
+
+    <div class="password-box">
+      <input type="text" id="password" readonly placeholder="Generate button চাপুন" />
+      <button class="copy-btn" id="copyBtn" onclick="copyPassword()">Copy</button>
+    </div>
+
+    <div class="row">
+      <div class="row-top">
+        <span>Password Length</span>
+        <span class="length-badge" id="lengthValue">12</span>
+      </div>
+      <input type="range" min="6" max="40" value="12" id="length" oninput="updateLength()" />
+    </div>
+
+    <div class="options">
+      <div class="option">
+        <span>Uppercase Letters</span>
+        <input type="checkbox" id="uppercase" checked />
+      </div>
+      <div class="option">
+        <span>Lowercase Letters</span>
+        <input type="checkbox" id="lowercase" checked />
+      </div>
+      <div class="option">
+        <span>Numbers</span>
+        <input type="checkbox" id="numbers" checked />
+      </div>
+      <div class="option">
+        <span>Symbols</span>
+        <input type="checkbox" id="symbols" checked />
+      </div>
+    </div>
+
+    <div class="strength-box">
+      <div class="strength-top">
+        <span>Password Strength</span>
+        <span id="strengthText">Medium</span>
+      </div>
+      <div class="strength-bar">
+        <div class="strength-fill" id="strengthFill"></div>
+      </div>
+    </div>
+
+    <button class="generate-btn" onclick="generatePassword()">Generate Password</button>
+
+    <div class="tips">
+      <h3>Security Tip</h3>
+      <p>সর্বোচ্চ নিরাপত্তার জন্য অন্তত 12-16 অক্ষরের password ব্যবহার করুন এবং uppercase, lowercase, number ও symbol চালু রাখুন।</p>
+    </div>
+
+    <div class="footer">
+      Developed by Kamrul Hasan
+    </div>
+  </div>
+
+  <script>
+    function updateLength() {
+      document.getElementById("lengthValue").innerText =
+        document.getElementById("length").value;
+    }
+
+    function generatePassword() {
+      const length = parseInt(document.getElementById("length").value);
+      const useUpper = document.getElementById("uppercase").checked;
+      const useLower = document.getElementById("lowercase").checked;
+      const useNumbers = document.getElementById("numbers").checked;
+      const useSymbols = document.getElementById("symbols").checked;
+
+      const lower = "abcdefghijklmnopqrstuvwxyz";
+      const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const numbers = "0123456789";
+      const symbols = "!@#$%^&*()_+{}[]<>?/";
+
+      let allChars = "";
+      let guaranteed = [];
+
+      if (useLower) {
+        allChars += lower;
+        guaranteed.push(lower[Math.floor(Math.random() * lower.length)]);
+      }
+
+      if (useUpper) {
+        allChars += upper;
+        guaranteed.push(upper[Math.floor(Math.random() * upper.length)]);
+      }
+
+      if (useNumbers) {
+        allChars += numbers;
+        guaranteed.push(numbers[Math.floor(Math.random() * numbers.length)]);
+      }
+
+      if (useSymbols) {
+        allChars += symbols;
+        guaranteed.push(symbols[Math.floor(Math.random() * symbols.length)]);
+      }
+
+      if (!allChars) {
+        alert("কমপক্ষে একটি option select করো।");
+        return;
+      }
+
+      let passwordArray = [...guaranteed];
+
+      for (let i = passwordArray.length; i < length; i++) {
+        passwordArray.push(allChars[Math.floor(Math.random() * allChars.length)]);
+      }
+
+      passwordArray = passwordArray.sort(() => Math.random() - 0.5);
+      const password = passwordArray.join("");
+
+      document.getElementById("password").value = password;
+      updateStrength(password, useUpper, useLower, useNumbers, useSymbols);
+    }
+
+    function updateStrength(password, useUpper, useLower, useNumbers, useSymbols) {
+      let score = 0;
+
+      if (password.length >= 8) score++;
+      if (password.length >= 12) score++;
+      if (password.length >= 16) score++;
+      if (useUpper) score++;
+      if (useLower) score++;
+      if (useNumbers) score++;
+      if (useSymbols) score++;
+
+      const strengthFill = document.getElementById("strengthFill");
+      const strengthText = document.getElementById("strengthText");
+
+      if (score <= 2) {
+        strengthFill.style.width = "25%";
+        strengthFill.style.background = "#ef4444";
+        strengthText.innerText = "Weak";
+      } else if (score <= 4) {
+        strengthFill.style.width = "50%";
+        strengthFill.style.background = "#f59e0b";
+        strengthText.innerText = "Medium";
+      } else if (score <= 6) {
+        strengthFill.style.width = "80%";
+        strengthFill.style.background = "#3b82f6";
+        strengthText.innerText = "Strong";
+      } else {
+        strengthFill.style.width = "100%";
+        strengthFill.style.background = "#22c55e";
+        strengthText.innerText = "Very Strong";
+      }
+    }
+
+    function copyPassword() {
+      const passwordField = document.getElementById("password");
+      const copyBtn = document.getElementById("copyBtn");
+
+      if (!passwordField.value) {
+        alert("আগে password generate করো।");
+        return;
+      }
+
+      navigator.clipboard.writeText(passwordField.value).then(() => {
+        copyBtn.innerText = "Copied!";
+        setTimeout(() => {
+          copyBtn.innerText = "Copy";
+        }, 1200);
+      });
+    }
+
+    updateLength();
+    generatePassword();
+  </script>
+</body>
+</html>
